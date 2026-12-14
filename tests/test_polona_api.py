@@ -24,9 +24,9 @@ def polona_instance():
         "max_pages": 0,
         "textpdf_skip": False,
         "skip": False,
-        "query": ["test"]
+        "query": ["test"],
     }
-    
+
     return Polona(**opts)
 
 
@@ -42,16 +42,16 @@ def mock_api_response():
                 "title": "Test Document 1",
                 "creator": ["Test Author"],
                 "date": "2023-01-01",
-                "slug": "test-document-1"
+                "slug": "test-document-1",
             },
             {
-                "id": "456", 
+                "id": "456",
                 "title": "Test Document 2",
                 "creator": ["Another Author"],
                 "date": "2023-01-02",
-                "slug": "test-document-2"
-            }
-        ]
+                "slug": "test-document-2",
+            },
+        ],
     }
 
 
@@ -67,21 +67,21 @@ def test_url_validation():
     valid_urls = [
         "https://polona.pl/item/test,123/",
         "https://polona.pl/item/another-test,456/",
-        "polona.pl/item/test,789/"
+        "polona.pl/item/test,789/",
     ]
-    
+
     for url in valid_urls:
         # Test that URL contains expected pattern
         assert "polona.pl/item/" in url
         assert "," in url
-    
+
     # Invalid URLs
     invalid_urls = [
         "https://example.com/test",
         "not-a-url",
-        "https://polona.pl/wrong-format"
+        "https://polona.pl/wrong-format",
     ]
-    
+
     for url in invalid_urls:
         assert "polona.pl/item/" not in url or "," not in url
 
@@ -93,7 +93,7 @@ def test_id_extraction():
         ("https://polona.pl/item/another-test,456/", "456"),
         ("polona.pl/item/test,789/", "789"),
     ]
-    
+
     for url, expected_id in test_cases:
         # Extract ID using simple string manipulation
         if "polona.pl/item/" in url and "," in url:
@@ -107,9 +107,9 @@ def test_basic_functionality(polona_instance):
     """Test basic Polona functionality."""
     # Test instance creation
     assert polona_instance is not None
-    assert hasattr(polona_instance, 'o')
-    assert hasattr(polona_instance, 'ids')
-    
+    assert hasattr(polona_instance, "o")
+    assert hasattr(polona_instance, "ids")
+
     # Test option access
     assert polona_instance.o.search is True
     assert polona_instance.o.format == "ids"
@@ -122,7 +122,7 @@ def test_mock_api_response_structure(mock_api_response):
     assert "size" in mock_api_response
     assert "hits" in mock_api_response
     assert len(mock_api_response["hits"]) == 2
-    
+
     # Check hit structure
     hit = mock_api_response["hits"][0]
     assert "id" in hit

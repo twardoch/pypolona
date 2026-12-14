@@ -7,34 +7,42 @@ PyPolona is a mature Python application (v1.6.2) for downloading content from Po
 ## Current State Assessment
 
 ### Completed Improvements
+
 1. **Code Organization**:
+
    - Removed redundant `app/ppolona.py` wrapper
-   - Cleaned up `dmgbuild_settings.py` 
+   - Cleaned up `dmgbuild_settings.py`
    - Simplified `__main__.py` by removing commented code
 
-2. **Code Quality**:
+1. **Code Quality**:
+
    - Improved variable naming throughout `polona.py`
    - Enhanced error handling with specific exceptions
    - Broke down large methods into smaller helper functions
    - Fixed bug in `download_save_textpdf()` return type
 
-3. **Documentation**:
+1. **Documentation**:
+
    - Created structured development docs (PLAN.md, TODO.md, CHANGELOG.md)
    - Added `.dccache` to `.gitignore`
 
 ### Outstanding Issues
+
 1. **Technical Debt**:
+
    - Vendored Gooey library (`src/gooey/`) still present
    - `.dccache` file tracked in git
    - Complex methods still need further decomposition
    - Inconsistent code style in some areas
 
-2. **Quality Assurance**:
+1. **Quality Assurance**:
+
    - Limited test coverage
    - No automated integration tests
    - Manual testing process not documented
 
-3. **Deployment & Distribution**:
+1. **Deployment & Distribution**:
+
    - Build process could be streamlined
    - No automated release pipeline
    - Cross-platform packaging needs verification
@@ -44,6 +52,7 @@ PyPolona is a mature Python application (v1.6.2) for downloading content from Po
 ### Phase 1: Clean Up Technical Debt (1-2 days)
 
 #### 1.1 Remove Vendored Dependencies
+
 ```bash
 # Remove vendored Gooey library
 rm -rf src/gooey
@@ -56,6 +65,7 @@ git commit -m "Remove .dccache from version control"
 ```
 
 #### 1.2 Code Style Standardization
+
 - Run `ruff format` on entire codebase
 - Configure `ruff` rules in `pyproject.toml`:
   ```toml
@@ -70,7 +80,9 @@ git commit -m "Remove .dccache from version control"
 ### Phase 2: Refactor Core Module (2-3 days)
 
 #### 2.1 Further Decompose `polona.py`
+
 Break down into logical modules:
+
 ```
 pypolona/
 ├── __init__.py
@@ -84,7 +96,9 @@ pypolona/
 ```
 
 #### 2.2 Implement Proper Data Models
+
 Replace dictionary-based data with dataclasses:
+
 ```python
 from dataclasses import dataclass
 from typing import Optional, List
@@ -101,6 +115,7 @@ class PolonaItem:
 ```
 
 #### 2.3 Improve Type Safety
+
 - Replace all `Any` types with specific types
 - Create TypedDict definitions for API responses
 - Enable strict mypy checking:
@@ -114,7 +129,9 @@ class PolonaItem:
 ### Phase 3: Testing Infrastructure (2-3 days)
 
 #### 3.1 Unit Tests
+
 Create comprehensive test suite:
+
 ```
 tests/
 ├── test_api.py         # API interaction tests
@@ -125,11 +142,13 @@ tests/
 ```
 
 #### 3.2 Integration Tests
+
 - Mock Polona API responses
 - Test full download workflows
 - Verify PDF generation with metadata
 
 #### 3.3 Testing Goals
+
 - Achieve 80%+ code coverage
 - All critical paths tested
 - Edge cases covered
@@ -137,7 +156,9 @@ tests/
 ### Phase 4: Deployment & Distribution (2-3 days)
 
 #### 4.1 Build Automation
+
 Create GitHub Actions workflow for releases:
+
 ```yaml
 name: Build and Release
 on:
@@ -165,12 +186,14 @@ jobs:
 ```
 
 #### 4.2 Package Distribution
+
 - Publish to PyPI for pip installation
 - Create Homebrew formula for macOS
 - Consider Flatpak for Linux
 - Maintain Windows installer
 
 #### 4.3 Version Management
+
 - Implement semantic versioning
 - Automate version bumping
 - Generate release notes from CHANGELOG.md
@@ -178,11 +201,13 @@ jobs:
 ### Phase 5: Performance & Optimization (1-2 days)
 
 #### 5.1 Download Optimization
+
 - Implement concurrent image downloads
 - Add progress bars for long operations
 - Cache API responses where appropriate
 
 #### 5.2 Memory Efficiency
+
 - Stream large files instead of loading to memory
 - Optimize PDF generation for large documents
 - Add memory usage monitoring
@@ -190,16 +215,19 @@ jobs:
 ### Phase 6: User Experience (1-2 days)
 
 #### 6.1 Error Messages
+
 - Create user-friendly error messages
 - Add troubleshooting guide
 - Implement error recovery where possible
 
 #### 6.2 Configuration
+
 - Add config file support (~/.pypolona/config.yaml)
 - Allow saving common search parameters
 - Implement download profiles
 
 #### 6.3 Documentation
+
 - Create comprehensive user guide
 - Add API documentation
 - Include examples and tutorials
@@ -207,37 +235,44 @@ jobs:
 ## Implementation Priority
 
 1. **Critical (Do First)**:
+
    - Remove vendored dependencies
    - Fix tracked files (.dccache)
    - Add basic test coverage
 
-2. **High Priority**:
+1. **High Priority**:
+
    - Refactor polona.py into modules
    - Implement data models
    - Set up CI/CD pipeline
 
-3. **Medium Priority**:
+1. **Medium Priority**:
+
    - Performance optimizations
    - Enhanced error handling
    - Configuration system
 
-4. **Nice to Have**:
+1. **Nice to Have**:
+
    - Additional package formats
    - Advanced features
    - GUI improvements
 
 ## Success Metrics
 
-- **Code Quality**: 
+- **Code Quality**:
+
   - Zero mypy errors with strict checking
   - Ruff compliance
   - 80%+ test coverage
 
 - **Performance**:
+
   - 2x faster downloads with concurrency
   - Memory usage under 500MB for large PDFs
 
 - **Deployment**:
+
   - Automated builds for 3 platforms
   - One-command installation
   - < 5 minute build time
@@ -245,7 +280,7 @@ jobs:
 ## Timeline Estimate
 
 - Phase 1: 1-2 days
-- Phase 2: 2-3 days  
+- Phase 2: 2-3 days
 - Phase 3: 2-3 days
 - Phase 4: 2-3 days
 - Phase 5: 1-2 days
@@ -256,9 +291,9 @@ jobs:
 ## Next Immediate Steps
 
 1. Remove `src/gooey` directory
-2. Untrack `.dccache` file
-3. Run formatter and linter
-4. Create first unit tests
-5. Set up GitHub Actions workflow
+1. Untrack `.dccache` file
+1. Run formatter and linter
+1. Create first unit tests
+1. Set up GitHub Actions workflow
 
 This plan provides a clear path to transform PyPolona into a professional, maintainable, and easily deployable application while preserving its core functionality and user experience.
